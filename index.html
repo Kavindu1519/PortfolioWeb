@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kavindu Udayanga, Video Editor</title>
+<meta name="claude:search" content="A dark, animated portfolio site for video editor Kavindu Udayanga. Visitors scrub a timeline to preview editing styles, filter work by category and read the editing process. Also a showreel or motion portfolio page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#100d19;--panel:#1b1728;--line:#2f2944;--text:#efecf8;--mute:#a59ebc;--v:#8d7bff;--t:#3fd6c8;--a:#ffb44a;--p:#ff6f91;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Manrope,system-ui,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+h1,h2,h3{font-family:Syne,system-ui,sans-serif;line-height:1.05}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:28px}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--t);outline-offset:3px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;padding-bottom:22px}
+nav b{font-family:Syne,sans-serif}
+nav div{display:flex;gap:24px;color:var(--mute)}
+nav a:hover{color:var(--text)}
+h1{font-size:clamp(2rem,8.4vw,6.4rem);letter-spacing:-.02em;margin:36px 0 14px}
+h1 span{display:block;overflow:hidden}
+h1 i{display:block;font-style:normal;animation:cut 1s cubic-bezier(.2,.8,.1,1) both}
+h1 span+span i{animation-delay:.15s}
+@keyframes cut{from{transform:translateY(105%)}}
+.lead{color:var(--mute);max-width:52ch;margin-bottom:32px}
+.monitor{position:relative;border:1px solid var(--line);border-radius:14px 14px 0 0;overflow:hidden;background:#000}
+canvas{display:block;width:100%;height:100%}
+.monitor canvas{aspect-ratio:16/8;height:auto}
+.monitor strong{position:absolute;left:22px;bottom:16px;font:800 clamp(1.3rem,4vw,2.6rem) Syne,sans-serif;text-shadow:0 2px 20px #000}
+.timeline{background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:12px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-variant-numeric:tabular-nums}
+button{font:600 .9rem Manrope,sans-serif;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer}
+button:hover{border-color:var(--v)}
+.track{position:relative}
+.clips{display:flex;gap:3px;height:46px}
+.clips div{flex:1;border-radius:6px;color:#100d19;font-weight:600;font-size:.75rem;padding:4px 8px;overflow:hidden;white-space:nowrap;background:var(--c)}
+.head{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;left:0;pointer-events:none}
+.head:before{content:"";position:absolute;left:-6px;top:-3px;border:7px solid transparent;border-top-color:#fff}
+.track input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.track:focus-within{outline:2px solid var(--t)}
+section{padding-top:110px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.filters button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.shot{cursor:pointer;text-align:left;border:0;border-radius:0;padding:0}
+.shot video{width:100%;height:100%;object-fit:cover;display:block}
+.shot div{aspect-ratio:9/16;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:border-color .2s}
+.shot:hover div,.shot:focus-visible div{border-color:var(--text)}
+.shot h3{margin-top:12px;font-size:1.1rem}
+.shot p{color:var(--mute);font-weight:400}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.steps li{border-top:8px solid var(--c);padding:16px 14px 0 0;color:var(--mute)}
+.steps h3{color:var(--text);margin-bottom:8px;font-size:1.15rem}
+.contact{margin-top:110px;padding:56px 28px;background:var(--v);color:#100d19;border-radius:18px}
+.contact p{max-width:46ch;margin-bottom:24px;font-weight:600}
+.contact a{display:inline-block;background:var(--bg);color:var(--text);border-radius:99px;padding:12px 24px;margin:0 8px 8px 0;font-weight:600}
+footer{color:var(--mute);padding:32px 22px}
+dialog{margin:auto;width:min(420px,92vw);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:16px}
+dialog::backdrop{background:#000c}
+dialog .v{aspect-ratio:9/16;max-width:100%;height:min(68vh,660px);margin:0 auto 12px}
+dialog video{width:100%;height:100%}
+button{min-height:44px}
+.track input{touch-action:pan-y}
+@supports(height:1dvh){dialog .v{height:min(68dvh,660px)}}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(2,1fr);gap:24px 16px}section{padding-top:80px}.contact{margin-top:80px}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.steps{grid-template-columns:1fr}.monitor canvas{aspect-ratio:4/3}.clips div{font-size:0}section{padding-top:64px}.contact{margin-top:64px;padding:32px 20px}.contact a{display:block;text-align:center;margin-right:0}}
+@media(max-width:360px){nav div{gap:16px}.shot h3{font-size:.95rem}}</style>
+</head>
+<body>
+<nav class="wrap"><b>Kavindu Udayanga</b><div><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></div></nav>
+<main class="wrap">
+<h1><span><i>Kavindu</i></span><span><i>Udayanga</i></span></h1>
+<p class="lead">Video editor. I turn raw footage into stories with rhythm, from short reels to full event films. Drag the timeline to move between styles.</p>
+<div class="monitor"><canvas id="hero"></canvas><strong id="label"></strong></div>
+<div class="timeline">
+<div class="bar"><button id="play">Pause</button><span id="tc">00:00:00</span></div>
+<div class="track"><div class="clips" id="clips"></div><div class="head" id="head"></div><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Timeline position"></div>
+</div>
+
+<section id="work"><h2>Selected work</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+
+<section id="process"><h2>From footage to final cut</h2>
+<ol class="steps">
+<li style="--c:var(--v)"><h3>Brief and footage</h3>We agree on the goal, length and platform, then you send your files.</li>
+<li style="--c:var(--t)"><h3>Rough cut</h3>I shape the story and pacing so you can react early.</li>
+<li style="--c:var(--a)"><h3>Colour, sound, motion</h3>Grading, audio mix, titles and graphics.</li>
+<li style="--c:var(--p)"><h3>Delivery</h3>Final exports sized for each platform.</li>
+</ol></section>
+
+<div class="contact" id="contact"><h2>Have footage waiting?</h2><p>Tell me what you shot, where it will be shown and when you need it.</p><span id="links"></span></div>
+</main>
+<footer class="wrap">© 2026 Kavindu Udayanga</footer>
+<dialog id="dlg"><div class="v" id="view"></div><h3 id="dt"></h3><p id="dd"></p><form method="dialog" style="margin-top:12px"><button>Close</button></form></dialog>
+
+<script>
+/* EDIT HERE. Last value per project: a video file URL, a full https link to the post, or "". */
+const CONTACT={
+  Email:"mailto:udayangakavindu974@gmail.com",
+  WhatsApp:"https://wa.me/94719232037"
+};const WORK=[
+["POS System","Commercial",0,"Videos/oC1.mp4"],
+["Digital Marketing","Educational",1,"Videos/Reel4.mp4"],
+["Nail Serum","Customer Review",2,"Videos/derma.mp4"],
+["OET Exam","Commercial",3,"Videos/OET.mp4"],
+["Brand story","Commercial",0,"Videos/Video2.mp4"]];
+const COL=["#8d7bff","#ff6f91","#3fd6c8","#ffb44a"],NAMES=["Commercials","Wedding films","Short reels","Music videos"];
+const $=id=>document.getElementById(id);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function draw(cv,s,t){
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const g=cv.getContext("2d"),c=COL[s];
+  g.fillStyle="#151022";g.fillRect(0,0,w,h);
+  g.fillStyle=g.strokeStyle=c;
+  for(let i=0;i<14;i++){
+    g.globalAlpha=.12+(i%5)*.11;
+    if(s===0){g.save();g.translate(((i*w/9+t*60)%(w*1.4))-w*.2,0);g.transform(1,0,-.4,1,0,0);g.fillRect(0,0,w/28,h);g.restore()}
+    else if(s===1){g.beginPath();g.arc((i*97)%w+Math.sin(t+i)*20,h-((t*20+i*53)%(h+80))+40,8+i*3,0,7);g.fill()}
+    else if(s===2){const x=(i*w/7-t*90%(w*2)+w*2)%(w*2)-w*.2;g.fillRect(x,h*.14,h*.36,h*.72)}
+    else{const b=h*(.15+.55*Math.abs(Math.sin(t*3+i*.7)));g.fillRect(i*w/14+3,(h-b)/2,w/14-6,b)}
+  }
+  g.globalAlpha=1;
+}
+
+$("clips").innerHTML=NAMES.map((n,i)=>`<div style="--c:${COL[i]}">${n}</div>`).join("");
+let pos=0,playing=!still,last=0;
+$("play").textContent=playing?"Pause":"Play";
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play"};
+$("scrub").oninput=e=>{pos=e.target.value/1000;playing=false;$("play").textContent="Play"};
+
+const cats=["All",...new Set(WORK.map(w=>w[1]))];
+$("filters").innerHTML=cats.map((c,i)=>`<button aria-pressed="${!i}">${c}</button>`).join("");
+$("grid").innerHTML=WORK.map((w,i)=>`<button class="shot" data-i="${i}" data-c="${w[1]}"><div>${w[3]&&!w[3].startsWith("http")?`<video src="${w[3]}#t=0.1" muted loop playsinline preload="metadata"></video>`:"<canvas></canvas>"}</div><h3>${w[0]}</h3><p>${w[1]}</p></button>`).join("");
+const shots=[...document.querySelectorAll(".shot")];
+let hot=null,open=null;
+shots.forEach(el=>{
+  const i=+el.dataset.i;
+  const clip=el.querySelector("video");
+  el.onpointerenter=el.onfocus=()=>{hot=i;if(clip&&!still)clip.play().catch(()=>{})};
+  el.onpointerleave=el.onblur=()=>{hot=null;if(clip)clip.pause()};
+  el.onclick=()=>{
+    const [n,c,s,v]=WORK[i];open=s;
+    const link=v.startsWith("http");
+    $("view").innerHTML=v&&!link?`<video src="${v}" controls autoplay playsinline></video>`:"<canvas></canvas>";
+    $("dt").textContent=n;$("dd").textContent=v?c:c+". Video coming soon.";
+    if(link)$("dd").innerHTML=`<a href="${v}" target="_blank" rel="noopener"><u>Watch the video</u></a>`;
+    $("dlg").showModal();
+  };
+});
+$("dlg").onclose=()=>{open=null;$("view").innerHTML=""};
+$("filters").onclick=e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  [...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b===e.target));
+  const c=e.target.textContent;
+  shots.forEach(el=>el.style.display=c==="All"||el.dataset.c===c?"":"none");
+};
+$("links").innerHTML=Object.entries(CONTACT).map(([k,v])=>v?`<a href="${v}" target="_blank" rel="noopener">${k}</a>`:`<a>${k}: add link</a>`).join("");
+
+function loop(ms){
+  const t=ms/1000,d=Math.min(t-last,.1);last=t;
+  if(playing){pos=(pos+d/16)%1;$("scrub").value=pos*1000}
+  const s=Math.min(3,pos*4|0);
+  draw($("hero"),s,still?pos*16:t);
+  $("label").textContent=NAMES[s];
+  $("head").style.left=pos*100+"%";
+  const f=pos*16*25|0,z=n=>String(n).padStart(2,"0");
+  $("tc").textContent=`00:${z(f/25|0)}:${z(f%25)}`;
+  shots.forEach(el=>{const i=+el.dataset.i;const cv=el.querySelector("canvas");if(cv)draw(cv,WORK[i][2],!still&&hot===i?t:i+2)});
+  const m=$("view").querySelector("canvas");if(m)draw(m,open,still?2:t);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
